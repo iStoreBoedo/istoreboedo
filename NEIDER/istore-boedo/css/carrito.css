@@ -1,0 +1,196 @@
+/* iStore Boedo: el carrito ("Mi pedido") y los íconos de línea de la página.
+   Un panel a la derecha: arriba el título y la cantidad; en el medio los productos y los datos de entrega;
+   abajo, siempre a la vista, el total y el botón que abre WhatsApp. */
+
+/* ---------- íconos de línea (carrito, WhatsApp, redes): toman el color del texto ---------- */
+.ic-line { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn .ic-line { width: 20px; height: 20px; margin-left: -2px; }
+.btn--xl .ic-line { width: 24px; height: 24px; }
+.pedido-open .ic-cart { width: 20px; height: 20px; margin-right: 6px; }
+.actionbar .ic-line { width: 18px; height: 18px; }
+.faq-contact__links .ic-social { width: 28px; height: 28px; stroke-width: 1.6; color: var(--ink); }
+/* la cuenta del pedido en cero queda vacía y gris; con productos se llena de azul */
+.pedido-badge { transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+.pedido-badge.is-empty { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+/* ---------- las preguntas: un emoji al principio de cada una, en su cuadradito ---------- */
+.faq > .faq__item > h3 { display: flex; align-items: center; gap: var(--s-4); }
+.faq__emoji { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  background: var(--surface); font-size: 22px; line-height: 1; }
+@media (max-width: 639px) {
+  .faq > .faq__item > h3 { gap: var(--s-3); }
+  .faq__emoji { width: 38px; height: 38px; font-size: 19px; border-radius: 10px; }
+}
+
+/* ---------- el panel ---------- */
+.pedido {
+  --w: min(460px, 100vw);
+  position: fixed; inset: 0 0 0 auto; margin: 0; width: var(--w); max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  padding: 0; border: 0; background: var(--p-bg); color: var(--p-ink);
+  box-shadow: -30px 0 60px -30px rgb(10 14 22 / .35);
+}
+.pedido::backdrop { background: rgb(10 14 22 / .45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.pedido [hidden] { display: none !important; }
+.pedido__in { display: flex; flex-direction: column; height: 100%; }
+
+.pedido__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-4) var(--s-5) var(--s-4) var(--s-6); border-bottom: 1px solid var(--line); }
+.pedido__title { display: flex; align-items: center; gap: var(--s-3); min-width: 0; }
+.pedido__title .ic-cart { width: 26px; height: 26px; color: var(--action); }
+.pedido__title h2 { font-size: 24px; line-height: 1.1; letter-spacing: -.01em; }
+.pedido__count { padding: 5px 10px; border-radius: 999px; background: var(--p-surface); color: var(--p-muted);
+  font: 500 14px/1 var(--font-text); white-space: nowrap; }
+.pedido__count:empty { display: none; }
+.pedido__close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 999px;
+  background: var(--p-surface); color: inherit; cursor: pointer; transition: background-color 160ms ease, transform 120ms ease; }
+.pedido__close:hover { background: color-mix(in oklab, var(--p-ink) 10%, var(--p-surface)); }
+.pedido__close:active { transform: scale(.94); }
+
+.pedido__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--s-5) var(--s-6) var(--s-6);
+  display: grid; gap: var(--s-6); align-content: start; }
+.pedido__step-h { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-3); font: 600 17px/1.3 var(--font-text); letter-spacing: 0; }
+.pedido__n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px;
+  background: var(--action); color: var(--action-ink); font: 600 14px/1 var(--font-text); }
+
+/* ---------- los productos ---------- */
+.pedido__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.pedido__list .pedido__thumb { grid-area: thumb; align-self: start; }
+.pedido__list > li { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(96px, auto);
+  grid-template-areas: "thumb info remove" "thumb qty sub"; column-gap: var(--s-4); row-gap: var(--s-2); align-items: center;
+  padding: var(--s-3); border-radius: 16px; background: var(--p-surface); }
+.pedido__thumb { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--p-bg); }
+.pedido__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pedido__info { grid-area: info; min-width: 0; }
+.pedido__name { margin: 0; font: 600 16px/1.3 var(--font-text); }
+.pedido__unit { margin: 2px 0 0; font-size: 14px; color: var(--p-muted); }
+.pedido__ahorro { color: var(--action); font-weight: 600; }
+.pedido__remove { grid-area: remove; align-self: start; justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -6px 0 0;
+  border: 0; border-radius: 999px; background: none; color: var(--p-muted); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.pedido__remove:hover { background: color-mix(in oklab, #b3261e 10%, transparent); color: #b3261e; }
+.pedido__remove .ic-line { width: 20px; height: 20px; }
+.pedido__qty { grid-area: qty; justify-self: start; display: inline-flex; align-items: center; height: 44px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--p-bg); }
+.pedido__qty button { display: grid; place-items: center; width: 44px; height: 42px; border: 0; border-radius: 999px;
+  background: none; color: inherit; cursor: pointer; transition: background-color 160ms ease; }
+.pedido__qty button:hover { background: var(--p-surface); }
+.pedido__qty button:active { transform: scale(.9); }
+.pedido__qty .ic-line { width: 18px; height: 18px; stroke-width: 2; }
+.pedido__qty output { min-width: 22px; text-align: center; font: 600 16px/1 var(--font-text); font-variant-numeric: tabular-nums; }
+.pedido__sub { grid-area: sub; justify-self: end; font: 700 18px/1 var(--font-display); font-stretch: 110%; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+
+/* quitar con deshacer */
+.pedido__undo { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+  padding: 4px 4px 4px var(--s-4); border-radius: 12px; background: var(--p-ink); color: var(--p-bg); font-size: 15px; }
+.pedido__undo button { min-height: 44px; padding: 0 var(--s-4); border: 0; border-radius: 10px; background: none; color: inherit;
+  font: 600 15px/1 var(--font-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pedido__undo button:hover { background: rgb(255 255 255 / .12); }
+
+/* vacío: un carrito grande y tres productos para empezar */
+.pedido__empty { display: grid; justify-items: center; gap: var(--s-3); padding-top: var(--s-5); text-align: center; }
+.pedido__empty-ic { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 999px;
+  background: color-mix(in oklab, var(--action) 10%, var(--p-bg)); color: var(--action); }
+.pedido__empty-ic .ic-line { width: 40px; height: 40px; stroke-width: 1.5; }
+.pedido__empty h3 { margin: var(--s-2) 0 0; font: 600 21px/1.25 var(--font-text); letter-spacing: -.01em; }
+.pedido__empty p { margin: 0; max-width: 32ch; color: var(--p-muted); font-size: 16px; }
+.pedido__sugg { list-style: none; margin: var(--s-4) 0 0; padding: 0; width: 100%; display: grid; gap: var(--s-2); text-align: left; }
+.pedido__sugg > li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3);
+  padding: var(--s-2); border-radius: 14px; background: var(--p-surface); }
+.pedido__sugg .pedido__thumb { width: 56px; height: 56px; }
+.pedido__sname { display: block; font: 600 15px/1.3 var(--font-text); }
+.pedido__sprice { display: block; font-size: 14px; color: var(--p-muted); }
+.pedido__sadd { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 var(--s-4); border: 0; border-radius: var(--r-btn);
+  background: var(--action); color: var(--action-ink); font: 600 15px/1 var(--font-text); cursor: pointer; transition: background-color 160ms ease, transform 120ms ease; }
+.pedido__sadd:hover { background: color-mix(in oklab, var(--action) 86%, var(--p-ink)); }
+.pedido__sadd:active { transform: scale(.96); }
+.pedido__browse { min-height: 44px; margin-top: var(--s-2); padding: 0 var(--s-3); border: 0; background: none; color: var(--action);
+  font: 600 16px/1 var(--font-text); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* ---------- los datos de entrega ---------- */
+.pedido__form { display: grid; gap: var(--s-4); }
+.pedido__form .pedido__step-h { margin: 0; }
+.pedido__fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.pedido__form .field { display: grid; gap: 6px; align-content: start; }
+.pedido__form label, .pedido__opts legend { font: 500 15px/1.3 var(--font-text); }
+.pedido__opt { color: var(--p-muted); font-weight: 400; }
+.pedido__form :is(input[type="text"], textarea) { width: 100%; min-height: 48px; padding: 12px 14px; font: 400 16px/1.4 var(--font-text);
+  color: var(--p-ink); background: var(--p-surface); border: 1.5px solid transparent; border-radius: 12px; transition: border-color 160ms ease, background-color 160ms ease; }
+.pedido__form :is(input[type="text"], textarea):focus { outline: none; border-color: var(--action); background: var(--p-bg); }
+.pedido__form textarea { resize: vertical; }
+.pedido__form :is(input[type="text"], textarea)[aria-invalid="true"] { border-color: #b3261e; background: color-mix(in oklab, #b3261e 5%, var(--p-surface)); }
+.pedido__form .field__error { margin: 0; color: #b3261e; font-size: 14px; }
+.pedido__opts { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pedido__opts legend { padding: 0; margin-bottom: 6px; }
+.pedido__optgrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+.opt { position: relative; display: flex; align-items: center; gap: var(--s-3); min-height: 64px; padding: 10px 12px;
+  border: 1.5px solid var(--line-strong); border-radius: 14px; background: var(--p-bg); cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease; }
+.opt:hover { border-color: color-mix(in oklab, var(--action) 50%, var(--line-strong)); }
+.opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.opt .ic-line { width: 24px; height: 24px; color: var(--p-muted); transition: color 160ms ease; }
+.opt b { display: block; font: 600 15px/1.2 var(--font-text); }
+.opt small { display: block; margin-top: 2px; font-size: 14px; color: var(--p-muted); }
+.opt:has(input:checked) { border-color: var(--action); background: color-mix(in oklab, var(--action) 8%, var(--p-bg)); }
+.opt:has(input:checked) .ic-line { color: var(--action); }
+.opt:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+.opt:has(input[aria-invalid="true"]) { border-color: #b3261e; }
+.pedido__opts .field__error { margin-top: 6px; }
+
+/* ---------- abajo, fijo: el total y el botón ---------- */
+.pedido__foot { display: grid; gap: var(--s-3); padding: var(--s-4) var(--s-6) calc(var(--s-5) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); background: var(--p-bg); box-shadow: 0 -18px 30px -26px rgb(10 14 22 / .3); }
+.pedido__sum { display: grid; gap: 6px; margin: 0; }
+.pedido__sum > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.pedido__sum dt { font-size: 15px; color: var(--p-muted); }
+.pedido__sum dd { margin: 0; }
+.pedido__save dd { color: var(--action); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pedido__tot dt { font: 600 17px/1.2 var(--font-text); color: var(--p-ink); }
+.pedido__tot strong { font: 700 30px/1 var(--font-display); font-stretch: 110%; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+.pedido__note { margin: 0; font-size: 14px; color: var(--p-muted); }
+.pedido__send { width: 100%; height: 56px; font-size: 17px; font-weight: 600; }
+.pedido__send .ic-line { width: 22px; height: 22px; }
+
+@media (max-width: 479px) {
+  .pedido__head { padding: var(--s-3) var(--s-4) var(--s-3) var(--s-5); }
+  .pedido__body { padding: var(--s-4) var(--s-5) var(--s-5); }
+  .pedido__foot { padding-inline: var(--s-5); }
+  .pedido__fields { grid-template-columns: 1fr; }
+  .pedido__list > li { grid-template-columns: 56px minmax(0, 1fr) minmax(84px, auto); column-gap: var(--s-3); }
+  .pedido__thumb { width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .pedido *, .pedido-badge { transition: none !important; } }
+
+/* la barra con los íconos: entre 1280 y 1599 los links se acercan un poco para que entren junto a "Mi pedido" */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .nav__links .nav__link { padding-inline: var(--s-2); }
+  .nav__links .nav__link::before { left: var(--s-2); right: var(--s-2); }
+  .nav__actions .btn { padding-inline: var(--s-4); }
+}
+
+/* la barra del celular: "Mi pedido" toma lo que necesita y WhatsApp el resto, para que entre con su ícono */
+@media (max-width: 639px) {
+  .actionbar { grid-template-columns: auto minmax(0, 1fr); grid-auto-flow: row; }
+  .actionbar > .btn { gap: 6px; padding-inline: var(--s-3); font-size: 15px; }
+  .actionbar > .btn--secondary { padding-inline: var(--s-2); }
+}
+/* un celular muy angosto (menos de 360px): "Mi pedido" muestra el carrito y la cuenta; el texto sigue para los lectores */
+@media (max-width: 359px) {
+  .actionbar .ab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .actionbar .pedido-badge { margin-left: 4px; }
+}
+
+/* "Vaciar pedido": al lado de "Tus productos", discreto, en rojo al pasar el mouse (con deshacer) */
+.pedido__step-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-3); }
+.pedido__step-top .pedido__step-h { margin: 0; }
+.pedido__clear { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-right: -8px; padding: 0 var(--s-2);
+  border: 0; border-radius: 10px; background: none; color: var(--p-muted); font: 500 15px/1 var(--font-text); cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease; }
+.pedido__clear .ic-line { width: 18px; height: 18px; }
+.pedido__clear:hover { color: #b3261e; background: color-mix(in oklab, #b3261e 8%, transparent); }
+
+/* tablet (640–1023px): el carrito con su cuenta queda a la vista en la barra, al lado de WhatsApp */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions > .nav__link.pedido-open { display: inline-flex; height: 44px; padding-inline: var(--s-2); }
+  .nav:not(.is-open) .pedido-open .np-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav:not(.is-open) .pedido-open .ic-cart { width: 24px; height: 24px; margin-right: 2px; }
+  .nav:not(.is-open) .pedido-open .pedido-badge { margin-left: 2px; }
+}

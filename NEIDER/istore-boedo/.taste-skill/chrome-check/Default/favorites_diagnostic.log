@@ -1,0 +1,74 @@
+2026-12-15 02:04:18.724: [INFO] CurrentProfilePath: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 02:04:18.724: [INFO] Profiles total count: 1
+2026-12-15 02:04:18.724: [INFO] Profile: name=Profile 1 path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=null
+2026-12-15 02:04:18.724: [INFO] LastUsedProfileDir: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 02:04:18.724: [INFO] VisibilityChanged: 0
+2026-12-15 02:04:18.758: [INFO] OnDoneLoading sync enabled: 0
+2026-12-15 02:04:18.758: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 02:04:18.758: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 02:04:18.758: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 02:04:18.813: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-15 02:04:20.067: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-15 02:04:20.071: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-15 02:04:20.073: [INFO] Primary account changed.
+2026-12-15 02:04:20.073: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-12-15 02:04:20.085: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-15 02:04:24.410: [INFO] Sync initialization duration: 4254ms
+2026-12-15 02:08:55.115: [INFO] CurrentProfilePath: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 02:08:55.115: [INFO] Profiles total count: 1
+2026-12-15 02:08:55.115: [INFO] Profile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T02:07:37.275Z
+2026-12-15 02:08:55.115: [INFO] LastUsedProfileDir: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 02:08:55.115: [INFO] MostRecentlyActiveProfile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T02:07:37.275Z
+2026-12-15 02:08:55.115: [INFO] VisibilityChanged: 0
+2026-12-15 02:08:55.141: [INFO] OnDoneLoading sync enabled: 1
+2026-12-15 02:08:55.141: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 02:08:55.141: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 02:08:55.141: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 02:08:55.239: [INFO] Sync initialization duration: 45ms
+2026-12-15 02:20:26.721: [INFO] CurrentProfilePath: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 02:20:26.721: [INFO] Profiles total count: 1
+2026-12-15 02:20:26.721: [INFO] Profile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T02:08:55.126Z
+2026-12-15 02:20:26.721: [INFO] LastUsedProfileDir: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 02:20:26.721: [INFO] MostRecentlyActiveProfile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T02:08:55.126Z
+2026-12-15 02:20:26.721: [INFO] VisibilityChanged: 0
+2026-12-15 02:20:26.749: [INFO] OnDoneLoading sync enabled: 1
+2026-12-15 02:20:26.749: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 02:20:26.749: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 02:20:26.749: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 02:20:26.862: [INFO] Sync initialization duration: 31ms
+2026-12-15 02:20:50.225: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 02:24:00.590: [INFO] CurrentProfilePath: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 02:24:00.590: [INFO] Profiles total count: 1
+2026-12-15 02:24:00.590: [INFO] Profile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T02:20:26.733Z
+2026-12-15 02:24:00.590: [INFO] LastUsedProfileDir: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 02:24:00.590: [INFO] MostRecentlyActiveProfile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T02:20:26.733Z
+2026-12-15 02:24:00.590: [INFO] VisibilityChanged: 0
+2026-12-15 02:24:00.625: [INFO] OnDoneLoading sync enabled: 1
+2026-12-15 02:24:00.625: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 02:24:00.625: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 02:24:00.625: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 02:24:00.754: [INFO] Sync initialization duration: 29ms
+2026-12-15 03:31:20.118: [INFO] CurrentProfilePath: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 03:31:20.118: [INFO] Profiles total count: 1
+2026-12-15 03:31:20.118: [INFO] Profile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T02:24:00.605Z
+2026-12-15 03:31:20.118: [INFO] LastUsedProfileDir: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 03:31:20.118: [INFO] MostRecentlyActiveProfile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T02:24:00.605Z
+2026-12-15 03:31:20.118: [INFO] VisibilityChanged: 0
+2026-12-15 03:31:20.146: [INFO] OnDoneLoading sync enabled: 1
+2026-12-15 03:31:20.146: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 03:31:20.146: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 03:31:20.146: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:31:20.283: [INFO] Sync initialization duration: 34ms
+2026-12-15 03:31:26.956: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:38:37.706: [INFO] CurrentProfilePath: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 03:38:37.706: [INFO] Profiles total count: 1
+2026-12-15 03:38:37.706: [INFO] Profile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T03:31:20.132Z
+2026-12-15 03:38:37.706: [INFO] LastUsedProfileDir: F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default
+2026-12-15 03:38:37.706: [INFO] MostRecentlyActiveProfile: name=Personal path=F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default lastActive=2026-12-15T03:31:20.132Z
+2026-12-15 03:38:37.706: [INFO] VisibilityChanged: 0
+2026-12-15 03:38:37.836: [INFO] OnDoneLoading sync enabled: 1
+2026-12-15 03:38:37.836: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 03:38:37.836: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 03:38:37.836: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:38:38.234: [INFO] Sync initialization duration: 83ms
+2026-12-15 03:38:44.388: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

@@ -1,0 +1,975 @@
+{
+ "start": "2026-12-15T03:41:21.251Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-15T03:43:55.850Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 26,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T03:50:28.632Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 19,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T04:04:50.954Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 16,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T04:05:26.158Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T04:07:56.053Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T04:12:11.739Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "product",
+  "category": "accesorios para iPhone",
+  "primary": "Pedir por WhatsApp",
+  "rounds": 3,
+  "start": "2026-12-15T03:41:21.251Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "af8d7d973951bce8:f29b051b",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "af8d7d973951bce8",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "card-layout",
+    "where": "section#fundas > div.wrap > div.grid \"Funda Silicone Case $8.500 Interior de f\"",
+    "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "section#fundas > div.wrap > div.grid \"Funda Silicone Case $8.500 Interior de f\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#productos-h \"Audio, batería y carga\"",
+    "msg": "\"Audio, batería y carga\" names no product, part, place or section (13 headings like it; at most one brand line per page) (and 12 more like it: \"Battery Pack magnético\", \"Cable USB-C a Lightning\", \"Cable USB-C a USB-C\", \"Combos con descuento\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#productos-h \"Audio, batería y carga\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5491178175842?text=Hola%20\"",
+    "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/5491178175842?text=Hola%20\"; a visitor can dial it and reach a stranger (and 4 more like it: div.hero-text.hero__in > div.hero__head > div.btn-row > a.btn.btn--primary, div.faq-contact.grid > ul.faq-contact__links.span-6 > li:nth-of-type(1) > a, footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5491178175842?text=Hola%20\""
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ":is(main > section, footer, .group)[tabindex=\"-1\"]:focus",
+    "msg": "\":is(main > section, footer, .group)[tabindex=\"-1\"]:focus\" in animaciones.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ":is(main > section, footer, .group)[tabindex=\"-1\"]:focus"
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#productos \"Audio, batería y carga Precios en pesos \"",
+    "msg": "the section is 1412px tall (1.6 screens), 388px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#productos \"Audio, batería y carga Precios en pesos \"",
+     "#productos section.section.g2 \"Audio, batería y carga Precios e\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer#contact \"Tu pedido, por WhatsApp Te respondemos c\"",
+    "msg": "the section is 708px tall (0.8 screens), 192px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer#contact \"Tu pedido, por WhatsApp Te respondemos c\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#envios \"Pedido, pago y envío 1Agregá productos a\"",
+    "msg": "the section is 708px tall (0.8 screens), 192px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 2 more like it: \"Fundas y templados Decin\", \"Preguntas antes de compr\") (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#envios \"Pedido, pago y envío 1Agregá productos a\"",
+     "#envios section.section \"Pedido, pago y envío 1Agregá pro\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#combos \"Combos con descuentoLos mismos productos\"",
+    "msg": "the section starts at 2312px, 388px above the screen grid (3 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#combos \"Combos con descuentoLos mismos productos\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#fundas \"Fundas y templados Decinos tu modelo de \"",
+    "msg": "the section starts at 5912px, 388px above the screen grid (7 x 900px): sections start on whole screens (and 2 more like it: \"Preguntas antes de compr\", \"Tu pedido, por WhatsApp \") (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#fundas \"Fundas y templados Decinos tu modelo de \"",
+     "#fundas section.section.ground-inverse \"Fundas y templados Decinos tu mo\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#productos \"Audio, batería y carga Precios en pesos \"",
+    "msg": "screen group 2 of this two-screen section fills 21.3% of a screen: 40% or more (25% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#productos \"Audio, batería y carga Precios en pesos \""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h2#fundas-h \"Fundas y templados\"",
+    "msg": "the screen at scroll 5400px (stride 6) shows 388px of section 4 and the heading of section 4 whole beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h2#fundas-h \"Fundas y templados\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#fundas \"Fundas y templados Decinos tu modelo de \"",
+    "msg": "the screen at scroll 6300px (stride 7) shows 334px of section 4 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section",
+     "neighbour"
+    ],
+    "wheres": [
+     "section#fundas \"Fundas y templados Decinos tu modelo de \"",
+     "#fundas section.section.ground-inverse \"Fundas y templados Decinos tu mo\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h2#preguntas-h \"Preguntas antes de comprar\"",
+    "msg": "the screen at scroll 6706px (the top of section 5) shows 192px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 7200px, scroll 8059px, scroll 5912px) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h2#preguntas-h \"Preguntas antes de comprar\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.nav \"Ir al contenido iStore Boedo Productos A\"",
+    "msg": "the nav's content runs 190px from the left and 190px from the right: the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.nav \"Ir al contenido iStore Boedo Productos A\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#top > section.hero.hero--product \"Accesorios para iPhone en Boedo AirPods \"",
+    "msg": "the content of section 1 runs 190px from the left and 190px from the right: the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--product \"Accesorios para iPhone en Boedo AirPods \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#productos \"Audio, batería y carga Precios en pesos \"",
+    "msg": "the content of section 2 runs 190px from the left and 190px from the right: the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 5 more like it: \"Combos con descuentoLos \", \"Fundas y templados Decin\", \"Pedido, pago y envío 1Ag\") (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#productos \"Audio, batería y carga Precios en pesos \""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#envios section.section \"Pedido, pago y envío 1Agregá pro\"",
+    "msg": "framed, 53px of #preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#envios section.section \"Pedido, pago y envío 1Agregá pro\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "#preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\"",
+    "msg": "837px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "#preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\"",
+    "msg": "framed, 63px of the footer shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 39 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 1440, 2 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#combos \"Combos con descuento Los mismos producto\"",
+    "msg": "starts an animation (0.9 s) the moment it is scrolled into view (an IntersectionObserver) on h2#combos-h (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#combos > div.wrap.mo-ph \"Combos con descuento Los mismos producto\"",
+    "msg": "held on screen for 3 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Pedir por WhatsApp\"",
+    "msg": "\"Pedir por WhatsApp\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Agregar al pedido\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "div.rail.rail--left > div.rail__track > div.rail__item:nth-of-type(2) > span.rail__price \"$30.000\"",
+    "msg": "text over a busy part of a picture (its luminance varies by 0.26 under the words) (and 10 more like it: \"$12.000\", \"$7.000\", \"$7.000\", \"$8.500\", ...)",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--product / section#productos",
+    "msg": "88px between these sections, -50% against the median 175px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#combos / section#fundas",
+    "msg": "121px between these sections, -35% against the median 186px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Productos\"",
+    "msg": "\"Productos\" opens a section headed \"Audio, batería y carga\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"AirPods Pro 2Cancelación de ruido, $34.0\"",
+    "msg": "\"AirPods Pro 2Cancelación de ruido, $34.0\" opens a section headed \"Audio, batería y carga\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2) \"Battery Pack10.000 mAh magnética, $30.00\"",
+    "msg": "\"Battery Pack10.000 mAh magnética, $30.00\" opens a section headed \"Audio, batería y carga\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1) \"FundasSilicone Case y MagSafe, $8.500\"",
+    "msg": "\"FundasSilicone Case y MagSafe, $8.500\" opens a section headed \"Fundas y templados\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "div.group > div.grid > article.tile.span-6:nth-of-type(1) > button.btn.btn--secondary \"Agregar al pedido\"",
+    "msg": "its label sits 30px off-centre (206px of room at the left, 176px at the right) (and 8 more like it: \"Agregar al pedido\", \"Agregar al pedido\", \"Agregar al pedido\", \"Agregar al pedido\", ...)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "ol.mo-ph__list > li.mo-ph__ch.prod:nth-of-type(1) > div.mo-ph__words > button.btn.btn--secondary \"Agregar al pedido\"",
+    "msg": "its label sits 30px off-centre (135px of room at the left, 105px at the right) (inside a held section or scroll scene, whose motion --quick does not check) (and 3 more like it: \"Agregar al pedido\", \"Agregar al pedido\", \"Agregar al pedido\")",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "one-screen",
+    "where": "section#envios \"Pedido, pago y envío\"",
+    "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"Pedido, pago y envío\" is 708px of the 828px under the nav, and \"Preguntas antes de comprar\" shows below it",
+    "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-tile",
+    "where": "section#preguntas \"Preguntas antes de comprar\"",
+    "msg": "the section is 837px tall (0.93 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 765px of it and only 63px of the next section's ground (\"Tu pedido, por WhatsApp\"), none of its content",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"pedir por whatsapp\"",
+    "msg": "\"pedir por whatsapp\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#productos / section#combos",
+    "msg": "211px between these sections, +26% against the median 168px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#fundas / section#envios",
+    "msg": "uneven space at the edge of a band: 59px outside its edge, 128px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#preguntas / footer#contact",
+    "msg": "uneven space at the edge of a band: 142px outside its edge, 59px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "section#fundas > div.wrap > div.grid \"Funda Silicone Case $8.500 Interior de f\"",
+    "msg": "the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below",
+    "fix": "set the gap between rows at twice the gap between a picture and its caption or more",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 149,
+   "layout": 6
+  }
+ },
+ "open": [
+  {
+   "check": "focus-ring",
+   "where": ":is(main > section, footer, .group)[tabindex=\"-1\"]:focus",
+   "msg": "\":is(main > section, footer, .group)[tabindex=\"-1\"]:focus\" in animaciones.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ":is(main > section, footer, .group)[tabindex=\"-1\"]:focus"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#productos \"Audio, batería y carga Precios en pesos \"",
+   "msg": "the section is 1412px tall (1.6 screens), 388px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#productos \"Audio, batería y carga Precios en pesos \"",
+    "#productos section.section.g2 \"Audio, batería y carga Precios e\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer#contact \"Tu pedido, por WhatsApp Te respondemos c\"",
+   "msg": "the section is 708px tall (0.8 screens), 192px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer#contact \"Tu pedido, por WhatsApp Te respondemos c\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#envios \"Pedido, pago y envío 1Agregá productos a\"",
+   "msg": "the section is 708px tall (0.8 screens), 192px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 2 more like it: \"Fundas y templados Decin\", \"Preguntas antes de compr\") (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#envios \"Pedido, pago y envío 1Agregá productos a\"",
+    "#envios section.section \"Pedido, pago y envío 1Agregá pro\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#combos \"Combos con descuentoLos mismos productos\"",
+   "msg": "the section starts at 2312px, 388px above the screen grid (3 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#combos \"Combos con descuentoLos mismos productos\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#fundas \"Fundas y templados Decinos tu modelo de \"",
+   "msg": "the section starts at 5912px, 388px above the screen grid (7 x 900px): sections start on whole screens (and 2 more like it: \"Preguntas antes de compr\", \"Tu pedido, por WhatsApp \") (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#fundas \"Fundas y templados Decinos tu modelo de \"",
+    "#fundas section.section.ground-inverse \"Fundas y templados Decinos tu mo\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#productos \"Audio, batería y carga Precios en pesos \"",
+   "msg": "screen group 2 of this two-screen section fills 21.3% of a screen: 40% or more (25% WARN) (SR-3)",
+   "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#productos \"Audio, batería y carga Precios en pesos \""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h2#fundas-h \"Fundas y templados\"",
+   "msg": "the screen at scroll 5400px (stride 6) shows 388px of section 4 and the heading of section 4 whole beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h2#fundas-h \"Fundas y templados\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#fundas \"Fundas y templados Decinos tu modelo de \"",
+   "msg": "the screen at scroll 6300px (stride 7) shows 334px of section 4 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section",
+    "neighbour"
+   ],
+   "wheres": [
+    "section#fundas \"Fundas y templados Decinos tu modelo de \"",
+    "#fundas section.section.ground-inverse \"Fundas y templados Decinos tu mo\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h2#preguntas-h \"Preguntas antes de comprar\"",
+   "msg": "the screen at scroll 6706px (the top of section 5) shows 192px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 7200px, scroll 8059px, scroll 5912px) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h2#preguntas-h \"Preguntas antes de comprar\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.nav \"Ir al contenido iStore Boedo Productos A\"",
+   "msg": "the nav's content runs 190px from the left and 190px from the right: the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.nav \"Ir al contenido iStore Boedo Productos A\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#top > section.hero.hero--product \"Accesorios para iPhone en Boedo AirPods \"",
+   "msg": "the content of section 1 runs 190px from the left and 190px from the right: the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--product \"Accesorios para iPhone en Boedo AirPods \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#productos \"Audio, batería y carga Precios en pesos \"",
+   "msg": "the content of section 2 runs 190px from the left and 190px from the right: the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 5 more like it: \"Combos con descuentoLos \", \"Fundas y templados Decin\", \"Pedido, pago y envío 1Ag\") (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#productos \"Audio, batería y carga Precios en pesos \""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#envios section.section \"Pedido, pago y envío 1Agregá pro\"",
+   "msg": "framed, 53px of #preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#envios section.section \"Pedido, pago y envío 1Agregá pro\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "#preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\"",
+   "msg": "837px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "#preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\"",
+   "msg": "framed, 63px of the footer shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#preguntas section.section.section--faq \"Preguntas antes de comprar 🏷️¿L\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "card-layout",
+   "where": "section#fundas > div.wrap > div.grid \"Funda Silicone Case $8.500 Interior de f\"",
+   "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "section#fundas > div.wrap > div.grid \"Funda Silicone Case $8.500 Interior de f\""
+   ],
+   "reason": "a goods grid (sections.md, Goods): four products on one backdrop, angle and light, drawn alike on purpose so they compare"
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#productos-h \"Audio, batería y carga\"",
+   "msg": "\"Audio, batería y carga\" names no product, part, place or section (13 headings like it; at most one brand line per page) (and 12 more like it: \"Battery Pack magnético\", \"Cable USB-C a Lightning\", \"Cable USB-C a USB-C\", \"Combos con descuento\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#productos-h \"Audio, batería y carga\""
+   ],
+   "reason": "the page is in Spanish: every heading names a product or a section noun (audio, batería, carga, fundas, combos, envío); the checker's noun list reads English only"
+  },
+  {
+   "check": "phone-number",
+   "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5491178175842?text=Hola%20\"",
+   "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/5491178175842?text=Hola%20\"; a visitor can dial it and reach a stranger (and 4 more like it: div.hero-text.hero__in > div.hero__head > div.btn-row > a.btn.btn--primary, div.faq-contact.grid > ul.faq-contact__links.span-6 > li:nth-of-type(1) > a, footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5491178175842?text=Hola%20\""
+   ],
+   "reason": "the brief gives this number: it is the client's own WhatsApp, the shop's one order channel on its current site and Instagram"
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 39 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 1440, 2 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "the h1 is final at 31 characters and takes 2 lines at 390; only the stress fill to 39 characters wraps to 3"
+  }
+ ],
+ "warnCount": 20,
+ "at": "2026-12-15T04:04:50.956Z",
+ "openTold": true
+}

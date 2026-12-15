@@ -1,0 +1,123 @@
+consistency  F:\NEIDER\istore-boedo\index.html
+--quick: not checked: scroll-linked (stepping), scroll-reveal (the reveal walk; IntersectionObserver reveals are read), hover-spill, hidden-visual, loop-pause, forms, reduced-motion, the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion), hover-move. Still told: IntersectionObserver reveals (scroll-reveal), held sections (pinned) and CSS scroll timelines (scroll-linked); faults inside held or [data-big-scene] sections are WARNs
+
+1440x900  10 screens  4 FAIL  9 WARN
+  FAIL card-layout     section#fundas > div.wrap > div.grid  "Funda Silicone Case $8.500 Interior de f"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [1440-08-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL copy-headings   h2#productos-h  "Audio, batería y carga"
+       "Audio, batería y carga" names no product, part, place or section (19 headings like it; at most one brand line per page) (and 18 more like it: "Battery Pack magnético", "Cable USB-C a Lightning", "Cable USB-C a USB-C", "Combos con descuento", ...)  [1440-04-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  FAIL section-gaps    main#top > section.hero.hero--product / section#productos
+       112px between these sections, -65% against the median 320px  [1440-05-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL phone-number    header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "https://wa.me/5491178175842?text=Hola%20"
+       a WhatsApp link calls a number in a real dialable format: "https://wa.me/5491178175842?text=Hola%20"; a visitor can dial it and reach a stranger (and 4 more like it: div.hero-text.hero__in > div.hero__head > div.btn-row > a.btn.btn--primary, div.faq-contact.grid > ul.faq-contact__links.span-6 > li:nth-of-type(1) > a, footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary, ...)  [1440-01-phone-number.jpg]
+       fix: drop the number and its tel: link (a "Request a call" form may stand in), unless the brief gives the number
+  WARN copy-buttons    header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Pedir por WhatsApp"
+       "Pedir por WhatsApp" does not start with a verb (book, buy, try, start, get, see...)  [1440-02-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN section-gaps    section#fundas / section#envios
+       uneven space at the edge of a band: 112px outside its edge, 207px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-09-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link  "Productos"
+       "Productos" opens a section headed "Audio, batería y carga"  [1440-03-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1)  "AirPods Pro 2Cancelación de ruido, $34.0"
+       "AirPods Pro 2Cancelación de ruido, $34.0" opens a section headed "Audio, batería y carga"
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2)  "Battery Pack10.000 mAh magnética, $30.00"
+       "Battery Pack10.000 mAh magnética, $30.00" opens a section headed "Audio, batería y carga"
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1)  "FundasSilicone Case y MagSafe, $8.500"
+       "FundasSilicone Case y MagSafe, $8.500" opens a section headed "Fundas y templados"
+       fix: name each nav link after the heading of the section it opens
+  WARN unit-break      ol.mo-ph__list > li.mo-ph__ch.prod:nth-of-type(1) > div.mo-ph__words > p  "Cargador de 20 W y cable de 1 m, Lightni"
+       "1 m" breaks across two lines: the number ends one line and its unit starts the next  [1440-07-unit-break.jpg]
+       fix: keep a number with its unit: a no-break space (&nbsp;) between them
+  WARN nav-current     header.nav
+       the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-06-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN action-repeat   header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "pedir por whatsapp"
+       "pedir por whatsapp" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-10-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+390x844  13 screens  1 FAIL  6 WARN
+  FAIL card-layout     section#fundas > div.wrap > div.grid  "Funda Silicone Case $8.500 Interior de f"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [390-05-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  WARN nav             header.nav > div.wrap.nav__bar > button.nav__toggle
+       the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge  [390-01-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN section-gaps    section#productos / section#combos
+       277px between these sections, +36% against the median 203px  [390-02-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#fundas / section#envios
+       216px between these sections, -26% against the median 291px of gaps at a change of ground  [390-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#combos / section#fundas
+       uneven space at the edge of a band: 200px outside its edge, 91px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-04-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN proximity       section#fundas > div.wrap > div.grid  "Funda Silicone Case $8.500 Interior de f"
+       the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below  [390-06-proximity.jpg]
+       fix: set the gap between rows at twice the gap between a picture and its caption or more
+  WARN orphan          ol.mo-ph__list > li.mo-ph__ch.prod:nth-of-type(1) > div.mo-ph__words > p  "Cargador de 20 W y cable de 1 m, Lightni"
+       its last line holds only "$19.000." (inside a held section or scroll scene, whose motion --quick does not check) (and 3 more like it: "Una funda a elección y t", "Dos fundas, Silicone Cas", "Cargador, cable, funda y")  [390-03-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+
+first screen at 1280, 1152, 1024, 896, 768  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            WARN nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  SKIP hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                SKIP scroll-linked          
+  SKIP scroll-reveal          PASS pinned                 SKIP loop-pause             
+  SKIP reduced-motion         PASS hidden-content         PASS webgl                  
+  PASS no-visual              PASS text-only              PASS card-visual            
+  SKIP hidden-visual          PASS card-family            FAIL card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  PASS cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              FAIL copy-headings          WARN copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            FAIL section-gaps           WARN proximity              
+  PASS hole                   PASS links                  SKIP forms                  
+  PASS photo-upscale          PASS photo-set              PASS photo-credit           
+  PASS nav-family             WARN nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        WARN orphan                 WARN unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            WARN nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             SKIP hover                  SKIP hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  FAIL phone-number           PASS hero-screen            PASS section-height         
+  PASS section-air            PASS one-section            PASS one-heading            
+  PASS container-edges        PASS row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           PASS empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           PASS skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  5 FAIL  15 WARN  (crops and report.json in F:\NEIDER\istore-boedo\.taste-skill\consistency)

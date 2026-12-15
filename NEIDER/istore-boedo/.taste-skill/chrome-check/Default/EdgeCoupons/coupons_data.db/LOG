@@ -1,0 +1,15 @@
+2026/12/15-00:38:40.905 584 Reusing MANIFEST F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/12/15-00:38:40.907 584 Recovering log #16
+2026/12/15-00:38:40.910 584 Reusing old log F:\NEIDER\istore-boedo\.taste-skill\chrome-check\Default\EdgeCoupons/coupons_data.db/000016.log 
+2026/12/15-00:38:41.014 768c Level-0 table #20: started
+2026/12/15-00:38:41.019 768c Level-0 table #20: 683444 bytes OK
+2026/12/15-00:38:41.025 768c Delete type=0 #16
+2026/12/15-00:38:41.026 5e18 Compacting 4@0 + 1@1 files
+2026/12/15-00:38:41.030 5e18 Generated table #21@0: 4 keys, 683352 bytes
+2026/12/15-00:38:41.030 5e18 Compacted 4@0 + 1@1 files => 683352 bytes
+2026/12/15-00:38:41.036 5e18 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/15-00:38:41.037 5e18 Delete type=2 #8
+2026/12/15-00:38:41.037 5e18 Delete type=2 #11
+2026/12/15-00:38:41.037 5e18 Delete type=2 #14
+2026/12/15-00:38:41.037 5e18 Delete type=2 #17
+2026/12/15-00:38:41.037 5e18 Delete type=2 #20

@@ -1,0 +1,52 @@
+/* iStore Boedo: los estilos de la capa de animación (js/animaciones.js pone html.anim-full o html.anim-soft).
+   Sin esas clases, sin JS o en una captura, la página se ve completa y quieta. */
+
+/* ---------- la barra: vidrio al bajar y una línea de progreso azul ---------- */
+.nav { transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease; }
+.nav.is-scrolled {
+  background: color-mix(in srgb, var(--bg) 76%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  border-color: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+/* con el menú del celular o la tablet abierto, sin vidrio: un backdrop-filter convierte a la barra en el
+   marco de todo lo fijo que tiene adentro, y el menú de pantalla completa quedaría encerrado en sus 72px */
+.nav.is-open, .nav.is-scrolled.is-open { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.nav.is-open .nav__progress { display: none; }
+.nav__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--action);
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+@media (max-width: 639px) { .nav__progress { height: 2px; } }
+
+/* ---------- el producto que vuela al pedido ---------- */
+.fly { position: fixed; z-index: 200; pointer-events: none; overflow: hidden; background: var(--surface);
+  box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--ink) 45%, transparent); will-change: transform; }
+
+/* ---------- envíos: la línea que une los pasos y los números que se llenan ---------- */
+#envios .steps { position: relative; }
+.steps__line { position: absolute; width: 2px; background: var(--action); transform-origin: 50% 0; pointer-events: none; }
+#envios .step-num { position: relative; z-index: 1; background: var(--bg); }
+html:is(.anim-full, .anim-soft) #envios .step-num.is-on { background: var(--action); border-color: var(--action); color: var(--action-ink); }
+
+/* ---------- la foto de cada producto se acerca un poco al pasar el mouse, dentro de su marco ---------- */
+@media (hover: hover) {
+  .tile.prod .tile__media { overflow: hidden; }
+  .tile.prod .tile__media > img, #combos .mo-ph__pic > img { transition: scale 600ms cubic-bezier(.2,.7,.2,1); }
+  .tile.prod:hover .tile__media > img, #combos .mo-ph__ch:hover .mo-ph__pic > img { scale: 1.035; }
+  .prod__add:hover::before { transform: translateX(2px) rotate(-10deg); }
+  .prod__add[data-added]:hover::before { transform: none; }
+}
+
+/* ---------- los íconos de la portada se dibujan cuando termina la entrada ---------- */
+html.anim-full .hero-facts svg :is(path, circle) { stroke-dasharray: 80; stroke-dashoffset: 80; animation: dibujar 1s cubic-bezier(.4,0,.2,1) forwards; }
+html.anim-full .hero-facts li:nth-child(1) svg * { animation-delay: 900ms; }
+html.anim-full .hero-facts li:nth-child(2) svg * { animation-delay: 1050ms; }
+html.anim-full .hero-facts li:nth-child(3) svg * { animation-delay: 1200ms; }
+@keyframes dibujar { to { stroke-dashoffset: 0; } }
+
+
+@media print { .nav__progress, .steps__line, .fly { display: none; } }
+
+/* cada paso es su propia capa sobre la línea: la línea nunca pasa por encima de un número, tampoco mientras el paso se anima */
+#envios .steps > li { position: relative; z-index: 1; }
+#envios .steps__line { z-index: 0; }
+
+.fly > img { display: block; width: 100%; height: 100%; object-fit: cover; }

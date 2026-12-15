@@ -1,0 +1,77 @@
+/* iStore Boedo: ritmo, lectura y el botón de compra (cuarta pasada).
+   Decisión del cliente: sin huecos de pantalla completa. Cada sección mide lo que su contenido, con el mismo
+   aire arriba y abajo; la portada sigue ocupando la primera pantalla y los combos con movimiento siguen
+   siendo su momento de varias pantallas. */
+
+/* ---------- secciones a la medida de su contenido ---------- */
+:root { --sec-pad: clamp(64px, 4.5vw + 32px, 112px); }
+main > :is(section, .section):not(.hero, .section--hero, .is-live), footer.closing {
+  height: auto !important; min-height: 0 !important;
+  padding-top: var(--sec-pad); padding-bottom: calc(var(--sec-pad) + var(--bar));
+}
+main > :is(section, .section):not(.hero, .section--hero, .is-live) > :is(.wrap, .container), footer.closing > .wrap { height: auto; }
+/* los dos grupos de "Audio, batería y carga" ya no se reparten dos pantallas: van uno debajo del otro */
+main > :is(section, .section).g2:not(.is-live) > :is(.wrap, .container) { display: flex; flex-direction: column; row-gap: var(--s-7); }
+main > :is(section, .section).g2 > .wrap > :is(.grid, .group), main > :is(section, .section).g2 > .wrap > .group > .grid:last-child { flex: none; align-self: stretch; }
+/* entre dos secciones del mismo fondo, un poco menos de aire arriba */
+main > section:not(.ground-inverse, .hero) + section:not(.ground-inverse) { padding-top: calc(var(--sec-pad) * .7); }
+/* el pie: el cierre y los links, separados por una distancia fija */
+footer.closing > .wrap { grid-template-rows: auto auto; row-gap: var(--s-9); }
+@media (max-width: 639px) { footer.closing > .wrap { row-gap: var(--s-8); } }
+
+/* ---------- textos más grandes ---------- */
+.tile__facts, .prod .tile__facts { font-size: 16px; line-height: 1.45; color: color-mix(in oklab, var(--ink) 72%, var(--bg)); }
+.ground-inverse .tile__facts { color: color-mix(in oklab, var(--ink) 78%, var(--bg)); }
+.tile__head > :is(h3, h4) { font-size: clamp(18px, .35vw + 15px, 21px); font-weight: 550; }
+.hero-facts { font-size: 16px; }
+.dolar { font-size: var(--t-lead); }
+#combos .mo-ph__ch p { font-size: 16px; line-height: 1.45; }
+#combos .mo-ph__ch h3 { font-size: clamp(18px, .35vw + 15px, 21px); font-weight: 550; }
+.combo-price s { font-size: 15px; }
+.combo-save { font-size: 14px; padding: 4px 10px; }
+.steps .rows__name { font-size: clamp(19px, .4vw + 15px, 22px); font-weight: 550; }
+.steps > li > p { font-size: 17px; line-height: 1.5; }
+.faq :is(.faq__item > h3, summary) { font-size: clamp(19px, .4vw + 15px, 22px); font-weight: 550; }
+.faq :is(.faq__item, details) p { font-size: 17px; line-height: 1.55; }
+.faq-contact p, .faq-contact__links a { font-size: 17px; }
+.footer__legal { font-size: 14px; }
+.closing__links .footer__lede { font-size: 20px; }
+@media (max-width: 639px) {
+  .tile__facts, .prod .tile__facts, #combos .mo-ph__ch p { font-size: 15px; }
+  #combos:not(.is-live) .mo-ph__ch h3 { font-size: 18px; }
+}
+
+/* ---------- "Agregar al pedido": el botón principal de la página ----------
+   El mismo azul lleno, alto y esquinas que "Pedir por WhatsApp", a lo ancho de la tarjeta, con un carrito
+   con "+". Al pasar el mouse se oscurece y el carrito se inclina; al tocarlo se hunde; agregado: carrito con tilde. */
+:root .btn.prod__add {
+  width: 100%; height: var(--btn-h); justify-content: center; padding-inline: var(--s-4);
+  border: 0; border-radius: var(--r-btn); text-decoration: none;
+  background: var(--action); color: var(--action-ink);
+  font: 600 16px/1 var(--font-text); letter-spacing: -.005em;
+  transition: background-color 200ms ease, box-shadow 200ms ease, transform 120ms ease;
+}
+:root .btn.prod__add::before { width: 22px; height: 22px; border-radius: 0; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2019a2%202%200%201%200%204%200%202%202%200%200%200-4%200%27%2F%3E%3Cpath%20d%3D%27M12.5%2017H6V3H4%27%2F%3E%3Cpath%20d%3D%27m6%205%2014%201-.86%206.02M16.5%2013H6%27%2F%3E%3Cpath%20d%3D%27M16%2019h6M19%2016v6%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2019a2%202%200%201%200%204%200%202%202%200%200%200-4%200%27%2F%3E%3Cpath%20d%3D%27M12.5%2017H6V3H4%27%2F%3E%3Cpath%20d%3D%27m6%205%2014%201-.86%206.02M16.5%2013H6%27%2F%3E%3Cpath%20d%3D%27M16%2019h6M19%2016v6%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+:root .btn.prod__add:hover { background: color-mix(in oklab, var(--action) 86%, var(--ink)); color: var(--action-ink); text-decoration: none;
+  box-shadow: 0 12px 26px -14px color-mix(in oklab, var(--action) 80%, transparent); }
+:root .btn.prod__add:active { transform: scale(.97); }
+:root .btn.prod__add[data-added]::before { background: currentColor; -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2019a2%202%200%201%200%204%200%202%202%200%200%200-4%200%27%2F%3E%3Cpath%20d%3D%27M11.5%2017H6V3H4%27%2F%3E%3Cpath%20d%3D%27m6%205%2014%201-1%207H6%27%2F%3E%3Cpath%20d%3D%27m15%2019%202%202%204-4%27%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2019a2%202%200%201%200%204%200%202%202%200%200%200-4%200%27%2F%3E%3Cpath%20d%3D%27M11.5%2017H6V3H4%27%2F%3E%3Cpath%20d%3D%27m6%205%2014%201-1%207H6%27%2F%3E%3Cpath%20d%3D%27m15%2019%202%202%204-4%27%2F%3E%3C%2Fsvg%3E"); }
+/* la tarjeta entera: el botón queda abajo, alineado entre tarjetas de la misma fila */
+.tile.prod { grid-template-rows: auto auto 1fr auto; align-content: stretch; }
+.tile.prod > .prod__add { align-self: end; margin-top: var(--s-2); }
+:root #combos .mo-ph__ch .btn.prod__add { margin-top: var(--s-2); }
+@media (max-width: 639px) { :root .btn.prod__add { font-size: 15px; padding-inline: var(--s-2); } }
+/* el botón se ve como botón también con el foco del teclado */
+:root .btn.prod__add:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+
+/* una tarjeta angosta (los cinco combos en fila, dos productos por fila en celular) dice "Agregar";
+   el resto de la frase sigue ahí para los lectores de pantalla */
+.tile.prod, #combos:not(.is-live) .mo-ph__ch { container-type: inline-size; }
+@container (max-width: 230px) {
+  .prod__add .add-more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :root .btn.prod__add { white-space: nowrap; }
+}
+.nw { white-space: nowrap; }
+@media (max-width: 639px) { .hero-facts { font-size: var(--t-small); } }
+.faq-contact { align-items: start; }

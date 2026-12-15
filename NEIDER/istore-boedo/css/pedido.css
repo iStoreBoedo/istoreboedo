@@ -1,0 +1,156 @@
+/* Page CSS: the logo ring, the product tiles' add button, the steps' numbers, the dollar line
+   and the order panel (a dialog the kit lacks). Every value from the system's tokens. */
+
+.brand-ring { width: 22px; height: auto; margin-right: var(--s-2); }
+.ground-inverse .brand-ring, .footer--dark .brand-ring { filter: invert(1); }
+
+/* the order count in the nav and the phone bar */
+.pedido-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: var(--s-2); padding-inline: 6px;
+  border-radius: 999px; background: var(--action); color: var(--action-ink); font: 500 var(--t-label)/1 var(--font-text); font-variant-numeric: tabular-nums; }
+.pedido-open { background: none; border: 0; cursor: pointer; font: inherit; color: inherit; }
+
+/* product tiles: the add button under the facts */
+.prod__add { justify-self: start; margin-top: var(--s-1); }
+.prod__add[data-added] { border-color: var(--action); color: var(--action); }
+.ground-inverse .prod__add[data-added] { color: var(--ink); }
+.tile__media > img { object-position: 50% 50%; }
+
+/* the dollar line under the catalogue's h2 */
+.dolar span:not(:empty)::before { content: " "; }
+
+/* the hero photograph on a phone: the screen width at 4:3 (layout-v4.md, the product hero) */
+@media (max-width: 639px) { .hero--product .hero__stage { aspect-ratio: 4 / 3; } }
+
+/* tablet: the three charging tiles stay three across, the fundas four across, the steps beside their photograph */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #carga > .tile { grid-column: auto / span 4; }
+  #fundas .grid > .tile { --tile-ratio: 4 / 3; }
+  #envios .grid > .span-6 { grid-column: auto / span 6; }
+  #carga .tile__head { flex-wrap: wrap; gap: 0 var(--s-2); }
+}
+/* phone: the two large tiles go two-up like the rest; the odd last tile takes the row at 3:2 */
+@media (max-width: 639px) {
+  #productos .tile.span-6 { grid-column: auto / span 6; --tile-ratio: 1; }
+  #productos .tile.span-6 .tile__head { flex-wrap: wrap; gap: 0 var(--s-2); }
+  #carga > .tile:last-child { --tile-ratio: 3 / 2; }
+}
+
+/* the combos at rest (reduced motion): five across on one screen from 1024, two screens on a tablet,
+   three on a phone; live, the moment sets its own height */
+#combos:not(.is-live) .mo-ph__head { max-width: none; }
+@media (min-width: 1024px) {
+  main > #combos[data-moment]:not(.is-live) { height: 100svh; }
+  #combos:not(.is-live) .mo-ph__list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > #combos[data-moment]:not(.is-live) { height: 200svh; }
+  #combos:not(.is-live) .mo-ph__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #combos:not(.is-live) .mo-ph__pic > img { aspect-ratio: 4 / 3; max-height: none; }
+}
+@media (max-width: 639px) {
+  main > #combos[data-moment]:not(.is-live) { height: auto; min-height: calc(2 * 100lvh); }
+  #combos:not(.is-live) .mo-ph__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-3); }
+  #combos:not(.is-live) .mo-ph__pic > img { aspect-ratio: 1; }
+  #combos:not(.is-live) .mo-ph__ch h3 { font-size: 17px; }
+}
+#combos .mo-ph__ch { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 359px) { #combos:not(.is-live) .mo-ph__list { grid-template-columns: minmax(0, 1fr); } }
+
+/* the questions close on the real marks of the three places to write */
+.faq-contact { align-items: center; margin-top: var(--s-8); }
+.faq-contact > p { font-size: var(--t-card); }
+.faq-contact__links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin: 0; padding: 0; list-style: none; }
+.faq-contact__links a { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; font-weight: 500; }
+.faq-contact__links .ic { width: 32px; height: 32px; }
+/* a phone: the questions take two screens, so they get room, and the three marks stack as rows */
+@media (max-width: 639px) {
+  #preguntas .faq > .faq__item { padding-block: var(--s-5); }
+  .faq-contact__links { flex-direction: column; gap: var(--s-2); }
+  .faq-contact__links a { min-height: 56px; }
+  .faq-contact__links .ic { width: 40px; height: 40px; }
+}
+
+/* the odd last combo takes the row at 16:9, so no row is half empty */
+@media (max-width: 1023px) {
+  #combos:not(.is-live) .mo-ph__ch:last-child { grid-column: 1 / -1; }
+  #combos:not(.is-live) .mo-ph__ch:last-child .mo-ph__pic > img { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 640px) and (max-width: 799px) { #fundas .grid > .tile { --tile-ratio: 16 / 10; } }
+
+/* steps: the number sits before the name on the row's first line */
+.steps .rows__name { display: flex; align-items: center; gap: var(--s-4); font-size: var(--t-card); }
+.steps > li > p { padding-left: calc(32px + var(--s-4)); }
+.envios__photo { aspect-ratio: 4 / 3; }
+
+/* the order panel: css/carrito.css */
+
+/* 1024–1279: the bar is too short for five links beside "Mi pedido" and the main button;
+   Envíos and Preguntas stay in the footer and the page, the bar keeps the catalogue links */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .nav__links > .nav__item:has(> a[href="#envios"]),
+  .nav__links > .nav__item:has(> a[href="#preguntas"]) { display: none; }
+}
+
+/* ---- Pass 2 (frontend-design, ui-ux-pro-max): the price carries the page ----
+   One bold place: prices set heavy and wide in Mona Sans, like a shop-window tag.
+   Headings gain weight and width; the rest of the page stays quiet. */
+:root { --display-weight: 600; --display-stretch: 110%; }
+h1, h2 { font-stretch: var(--display-stretch); }
+
+/* product prices: heavy, wide, tabular; the name above, the price under it */
+.prod .tile__head { flex-direction: column; align-items: flex-start; gap: var(--s-1); }
+.tile__price { font: 750 clamp(22px, 0.9vw + 14px, 28px)/1 var(--font-display); font-stretch: 118%; letter-spacing: -0.02em; }
+.prod .tile__facts { margin-top: 0; }
+
+/* the add button: a round plus in the brand blue before the words; a check once added */
+.prod__add { display: inline-flex; align-items: center; gap: var(--s-2); cursor: pointer; }
+.prod__add::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--action) no-repeat center / 14px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 2v10M2 7h10' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  transition: transform 180ms ease; }
+.prod__add:hover::before { transform: scale(1.08); }
+.prod__add:active::before { transform: scale(0.92); }
+.prod__add[data-added]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m2.5 7.2 3 3 6-6.2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* the hero's three service facts, each with its line icon */
+.hero-facts { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--t-small); }
+.hero-facts li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.hero-facts svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--action); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* combo prices: the new price big, the old one struck, the saving in a blue chip */
+.combo-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-2); }
+.combo-price b { font: 750 clamp(22px, 0.9vw + 14px, 28px)/1 var(--font-display); font-stretch: 118%; letter-spacing: -0.02em; }
+.combo-price s { color: var(--muted); font-size: var(--t-small); }
+.combo-save { padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--action) 12%, transparent); color: var(--action);
+  font: 600 var(--t-label)/1.2 var(--font-text); white-space: nowrap; }
+
+/* the order count answers each add with one short pop */
+@media (prefers-reduced-motion: reduce) { .prod__add::before { transition: none; } }
+/* from 1024 the kit's product head is a grid (h1 left, lead and buttons right): the facts take a third row under the h1 */
+@media (min-width: 1024px) {
+  .hero--product .hero__head .hero-facts { grid-column: 1 / -1; grid-row: 3; margin: 0; }
+}
+/* narrow columns (combos on a phone): the add button wraps instead of widening its column */
+#combos .mo-ph__words { min-width: 0; }
+#combos .mo-ph__words > * { min-width: 0; max-width: 100%; }
+.prod__add { white-space: normal; text-align: left; line-height: 1.25; min-width: 0; max-width: 100%; }
+.tile.prod { grid-template-columns: minmax(0, 1fr); }
+/* phone: two-up tiles say "Agregar"; the rest of the label stays for screen readers */
+@media (max-width: 639px) {
+  .prod__add { white-space: nowrap; }
+  .prod__add .add-more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* small laptop: the two big tiles a little flatter, so the catalogue keeps to two screens with the heavier prices */
+@media (min-width: 1024px) {
+  #productos .tile.span-6 { --tile-ratio: 16 / 10 !important; }
+  /* wide tiles: name left, price right on one line */
+  .tile.span-6.prod .tile__head { flex-direction: row; align-items: baseline; justify-content: space-between; }
+}
+/* phone: the facts closer together and the hero photograph at 3:2, so the first screen still ends on the photograph */
+@media (max-width: 639px) {
+  .hero-facts { margin-top: var(--s-3); gap: var(--s-1) var(--s-4); }
+  .hero--product .hero__stage { aspect-ratio: 3 / 2; }
+}
+/* the gap belongs to the icon only; the two halves of the label keep a normal word space */
+.prod__add { gap: 0; }
+.prod__add::before { margin-right: var(--s-2); }
+.prod__add .add-more { margin-left: 0.27em; }
